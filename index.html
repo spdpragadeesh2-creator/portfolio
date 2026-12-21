@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060607" />
+    <title>__TITLE__</title>
+    <meta name="description" content="__INTRO__" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="__TITLE__" />
+    <meta property="og:description" content="__INTRO__" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/ps.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem('ps-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name=theme-color]').content = '#f7f7f8'
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Enable JavaScript to view __TITLE__.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

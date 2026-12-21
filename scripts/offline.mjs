@@ -1,0 +1,23 @@
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const read = file => readFileSync(resolve('dist', file), 'utf8')
+const uri = (file, mime) => 'data:' + mime + ';base64,' + readFileSync(resolve('dist', file)).toString('base64')
+const files = readdirSync('dist/assets')
+const locate = ext => files.find(f => f.endsWith(ext))
+const font = locate('.woff2')
+const orb = locate('.webp')
+const style = read('assets/' + locate('.css'))
+  .replaceAll('./' + font, font)
+  .replaceAll(font, uri('assets/' + font, 'font/woff2'))
+const js = read('assets/' + locate('.js'))
+  .replaceAll(orb, uri('assets/' + orb, 'image/webp'))
+  .replace(/<\/script/gi, '<\\/script')
+const notices = read('notices.txt').replaceAll('--', '—')
+const page = read('index.html')
+  .replace('./ps.svg', uri('ps.svg', 'image/svg+xml'))
+  .replace(/<link rel="stylesheet"[^>]+>/, () => '<style>' + style + '</style>')
+  .replace(/<script type="module"[^>]+><\/script>/, () => '<script type="module">' + js + '</script>')
+  .replace('</html>', () => '</html>\n<!--\n' + notices + '\n-->')
+writeFileSync('Pragadeesh-Portfolio.html', page)
+console.log('Created Pragadeesh-Portfolio.html')
